@@ -1,277 +1,315 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+            <!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Felipe Batista Fernandes — Técnico em Informática · Automação & Redes">
-  <meta name="author" content="Felipe Batista Fernandes">
-  <title>Felipe Batista Fernandes</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfólio</title>
+  <meta name="description" content="Portfólio de Felipe Batista Fernandes — técnico em informática. Backend, redes, dados e automação.">
+  <link rel="canonical" href="https://felipefb.dev/">
+  <meta property="og:title" content="Felipe Batista Fernandes">
+  <meta property="og:description" content="Backend, redes, dados e automação. Acaraú — CE, Brasil.">
+  <meta property="og:url" content="https://felipefb.dev/">
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111315'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' fill='%23e0a458' text-anchor='middle'%3Efb%3C/text%3E%3C/svg%3E">
+
+  <script>
+    (function () {
+      var tema = null;
+      try { tema = localStorage.getItem('tema'); } catch (e) {}
+      if (tema !== 'light' && tema !== 'dark') {
+        tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-bs-theme', tema);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-  <a href="#main" class="skip-link" data-i18n="skip">Pular para o conteúdo</a>
 
-  <header class="header">
-    <div class="container header__inner">
-      <a href="#inicio" class="logo" aria-label="Início">
-        <span class="logo__name">Felipe Batista</span>
-        <span class="logo__role" data-i18n="role">Técnico em Informática</span>
+<body tabindex="0"
+      data-bs-spy="scroll"
+      data-bs-target="#menu-principal"
+      data-bs-root-margin="-30% 0px -55% 0px">
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <nav id="menu-principal" class="navbar navbar-expand-md sticky-top bg-body border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="#inicio">
+        <i class='bx bx-terminal me-1'></i>felipefb.dev
       </a>
-
-      <nav class="nav" aria-label="Navegação principal">
-        <ul class="nav__list">
-          <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
-          <li><a href="#habilidades" data-i18n="nav.skills">Habilidades</a></li>
-          <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
-          <li><a href="#formacao" data-i18n="nav.education">Formação</a></li>
-          <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#menu-itens" aria-controls="menu-itens"
+              aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu-itens">
+        <ul class="navbar-nav ms-auto align-items-md-center gap-md-1">
+          <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projetos">Projetos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experiencia">Experiência</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+          <li class="nav-item ms-md-2">
+            <button id="btn-tema" class="btn btn-sm btn-outline-secondary" type="button"
+                    aria-label="Mudar para tema escuro">
+              <i id="icone-tema" class='bx bx-moon'></i>
+            </button>
+          </li>
         </ul>
-      </nav>
-
-      <div class="header__actions">
-        <div class="lang-switcher" role="group" aria-label="Selecionar idioma">
-          <button type="button" class="lang-btn active" data-lang="pt" aria-pressed="true">PT</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
-        </div>
-        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-mobile">
-          <span></span><span></span><span></span>
-        </button>
       </div>
     </div>
+  </nav>
 
-    <nav id="nav-mobile" class="nav-mobile" hidden>
-      <ul>
-        <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
-        <li><a href="#habilidades" data-i18n="nav.skills">Habilidades</a></li>
-        <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
-        <li><a href="#formacao" data-i18n="nav.education">Formação</a></li>
-        <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
+  <main id="conteudo" class="container limite">
+
+    <section id="inicio" class="pt-5 pb-4">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <!-- foto perfil -->
+        <img src="https://avatars.githubusercontent.com/u/170815213?v=4"
+             alt="Foto de perfil de Felipe Batista Fernandes"
+             width="72" height="72" loading="lazy"
+             class="rounded-circle foto-perfil">
+        <div>
+          <p class="text-secondary font-monospace small mb-1">
+            <i class='bx bx-code-alt me-1'></i>técnico em informática · backend, redes &amp; dados
+          </p>
+          <h1 class="h3 fw-bold mb-0">Felipe Batista Fernandes</h1>
+        </div>
+      </div>
+      <p class="mb-0">Formado pelo IFCE Campus Acaraú. Trabalho com programação, redes, Linux e
+      automação. Gosto de entender como as coisas funcionam e construir ferramentas úteis.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-sm btn-outline-secondary" href="https://github.com/FellipFB" target="_blank" rel="noopener me">
+          <i class='bx bxl-github me-1'></i>GitHub
+        </a>
+        <a class="btn btn-sm btn-outline-secondary" href="https://linkedin.com/in/felipe-fernandes-a744012a3ff" target="_blank" rel="noopener me"> <!-- Link LinkedIn -->
+          <i class='bx bxl-linkedin me-1'></i>LinkedIn
+        </a>
+        <a class="btn btn-sm btn-outline-secondary" href="mailto:felipeb.fnandes@gmail.com">
+          <i class='bx bx-envelope me-1'></i>E-mail
+        </a>
+      </div>
+    </section>
+
+    <section id="sobre" class="py-4">
+      <h2 class="titulo-secao"><i class='bx bx-user'></i>Sobre</h2>
+      <p>Sou Técnico em Informática pelo IFCE Campus Acaraú. Durante o curso e o estágio
+      no laboratório desenvolvi scripts de automação, dei suporte técnico e construí
+      projetos próprios focados em redes e ferramentas de linha de comando.</p>
+      <p>Tenho interesse especial em backend, redes, bancos de dados, APIs e segurança
+      da informação. Prefiro aprender na prática e resolver problemas reais.</p>
+      <dl class="row fatos mb-0">
+        <dt class="col-sm-3">localização</dt>
+        <dd class="col-sm-9">Acaraú — CE, Brasil</dd>
+        <dt class="col-sm-3">foco</dt>
+        <dd class="col-sm-9">Backend · Redes · Dados · Segurança da informação</dd>
+        <dt class="col-sm-3">idiomas</dt>
+        <dd class="col-sm-9">Português (nativo)</dd>
+        <dd class="col-sm-9">Inglês (básico)</dd>
+        <dd class="col-sm-9">Libras (intermediário)</dd>
+      </dl>
+    </section>
+
+    <section id="habilidades" class="py-4">
+      <h2 class="titulo-secao"><i class='bx bx-chip'></i>Habilidades</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <h3 class="grupo-habilidade"><i class='bx bx-code-alt'></i>Linguagens</h3>
+          <p>
+            <span class="badge rounded-pill badge-suave">Python</span>
+            <span class="badge rounded-pill badge-suave">PHP</span>
+            <span class="badge rounded-pill badge-suave">JavaScript</span>
+            <span class="badge rounded-pill badge-suave">Java</span>
+            <span class="badge rounded-pill badge-suave">Kotlin</span>
+            <span class="badge rounded-pill badge-suave">Go</span>
+            <span class="badge rounded-pill badge-suave">HTML/CSS</span>
+          </p>
+        </div>
+        <div class="col-md-6">
+          <h3 class="grupo-habilidade"><i class='bx bx-layer'></i>Frameworks</h3>
+          <p>
+            <span class="badge rounded-pill badge-suave">Flask</span>
+            <span class="badge rounded-pill badge-suave">Django</span>
+            <span class="badge rounded-pill badge-suave">Laravel</span>
+          </p>
+        </div>
+        <div class="col-md-6">
+          <h3 class="grupo-habilidade"><i class='bx bx-wrench'></i>Ferramentas</h3>
+          <p>
+            <span class="badge rounded-pill badge-suave">Git/GitHub</span>
+            <span class="badge rounded-pill badge-suave">Linux</span>
+            <span class="badge rounded-pill badge-suave">SSH</span>
+            <span class="badge rounded-pill badge-suave">MySQL</span>
+          </p>
+        </div>
+        <div class="col-md-6">
+          <h3 class="grupo-habilidade"><i class='bx bx-server'></i>Redes &amp; automação</h3>
+          <p>
+            <span class="badge rounded-pill badge-suave">TCP/IP</span>
+            <span class="badge rounded-pill badge-suave">DNS</span>
+            <span class="badge rounded-pill badge-suave">DHCP</span>
+            <span class="badge rounded-pill badge-suave">Scripts</span>
+            <span class="badge rounded-pill badge-suave">Scanner de rede</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos" class="py-4">
+      <h2 class="titulo-secao"><i class='bx bx-folder'></i>Projetos</h2>
+      <p class="text-secondary mb-4">Ferramentas e experimentos que construí para aprender
+      e resolver problemas reais.</p>
+      <div class="row g-3">
+        <article class="col-md-6">
+          <div class="card h-100 projeto">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h6 mb-0">NetSweep</h3>
+                <span class="badge rounded-pill badge-suave">Python</span>
+              </div>
+              <p class="card-text small mb-0">Scanner de rede local via terminal, usado para
+              mapear os dispositivos conectados à rede.</p>
+            </div>
+            <div class="card-footer bg-transparent">
+              <a class="small" href="https://github.com/FellipFB/netsweep" target="_blank" rel="noopener">
+                github.com/FellipFB/netsweep <i class='bx bx-link-external'></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-md-6">
+          <div class="card h-100 projeto">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h6 mb-0">OutOfThisOrbit</h3>
+                <span class="badge rounded-pill badge-suave">Python</span>
+              </div>
+              <p class="card-text small mb-0">Calcula o Earth Similarity Index (ESI) de
+              exoplanetas consumindo a API oficial da NASA e lista os 10 mais parecidos
+              com a Terra.</p>
+            </div>
+            <div class="card-footer bg-transparent">
+              <a class="small" href="https://github.com/FellipFB/OutOfThisOrbit" target="_blank" rel="noopener">
+                github.com/FellipFB/OutOfThisOrbit <i class='bx bx-link-external'></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-md-6">
+          <div class="card h-100 projeto">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h6 mb-0">SLL-eduOS</h3>
+                <span class="badge rounded-pill badge-suave">PHP</span>
+              </div>
+              <p class="card-text small mb-0">Sistema de locação de livros.</p>
+            </div>
+            <div class="card-footer bg-transparent">
+              <a class="small" href="https://github.com/FellipFB/SLL-eduOS" target="_blank" rel="noopener">
+                github.com/FellipFB/SLL-eduOS <i class='bx bx-link-external'></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="col-md-6">
+          <div class="card h-100 projeto">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h6 mb-0">QTerm</h3>
+                <span class="badge rounded-pill badge-suave">Go</span>
+              </div>
+              <p class="card-text small mb-0">Cliente de terminal não-oficial para o portal
+              acadêmico da faculdade — feito pra não precisar abrir o portal pelo navegador
+              ou celular. Projeto pessoal de estudo.</p>
+            </div>
+            <div class="card-footer bg-transparent">
+              <span class="small text-secondary"><i class='bx bx-lock-alt me-1'></i>código privado</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experiencia" class="py-4">
+      <h2 class="titulo-secao"><i class='bx bx-briefcase-alt-2'></i>Formação &amp; experiência</h2>
+
+      <div class="experiencia-item d-flex gap-3">
+        <i class='bx bx-briefcase-alt-2 icone-item'></i>
+        <div>
+          <span class="d-block small text-secondary">2024 — início de 2025 · Acaraú, CE</span>
+          <h3 class="h6 mb-1">Estagiário de TI — Laboratório do IFCE Campus Acaraú</h3>
+          <p class="small mb-0">Desenvolvi scripts de automação para rotinas do laboratório
+          e apoiei a equipe de TI no suporte técnico.</p>
+        </div>
+      </div>
+
+      <div class="experiencia-item d-flex gap-3">
+        <i class='bx bx-bot icone-item'></i>
+        <div>
+          <span class="d-block small text-secondary">remoto</span>
+          <h3 class="h6 mb-1">Freelancer — Automação</h3>
+          <p class="small mb-0">Automação sob demanda para clientes independentes.</p>
+        </div>
+      </div>
+
+      <div class="experiencia-item d-flex gap-3">
+        <i class='bx bx-graduation icone-item'></i>
+        <div>
+          <span class="d-block small text-secondary">concluído em 2026 · Acaraú, CE</span>
+          <h3 class="h6 mb-1">Técnico em Informática — IFCE Campus Acaraú</h3>
+          <p class="small mb-0">Redes de computadores, administração de redes, arquitetura,
+          montagem e manutenção de computadores.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="py-4">
+      <h2 class="titulo-secao"><i class='bx bx-envelope'></i>Contato</h2>
+      <p>Aberto a conversas sobre tecnologia, projetos e oportunidades.</p>
+      <ul class="list-group list-group-flush contato">
+        <li class="list-group-item bg-transparent px-0">
+          <i class='bx bx-envelope'></i><a href="mailto:felipeb.fnandes@gmail.com">felipeb.fnandes@gmail.com</a>
+        </li>
+        <li class="list-group-item bg-transparent px-0">
+          <i class='bx bxl-whatsapp'></i><a href="https://wa.me/5588981713664" target="_blank" rel="noopener">+55 (88) 98171-3664</a>
+        </li>
+        <li class="list-group-item bg-transparent px-0">
+          <i class='bx bxl-github'></i><a href="https://github.com/FellipFB" target="_blank" rel="noopener me">github.com/FellipFB</a>
+        </li>
+        <li class="list-group-item bg-transparent px-0">
+          <i class='bx bxl-linkedin'></i><a href="https://linkedin.com/in/felipe-fernandes-a744012a3" target="_blank" rel="noopener me">in/felipe-fernandes-a744012a3</a>
+        </li>
+        <li class="list-group-item bg-transparent px-0">
+          <i class='bx bx-map'></i><span class="small">Acaraú — CE, Brasil</span>
+        </li>
       </ul>
-    </nav>
-  </header>
-
-  <main id="main">
-    <section id="inicio" class="hero">
-      <div class="container">
-        <p class="hero__label" data-i18n="hero.label">Técnico em Informática · Automação & Redes</p>
-        <h1 class="hero__title">Felipe Batista Fernandes</h1>
-        <p class="hero__desc" data-i18n="hero.desc">
-          Formado pelo IFCE Campus Acaraú. Trabalho com programação, redes, Linux e automação.
-          Gosto de entender como as coisas funcionam e construir ferramentas úteis.
-        </p>
-        <div class="hero__actions">
-          <a href="#projetos" class="btn btn--primary" data-i18n="hero.ctaProjects">Ver projetos</a>
-          <a href="assets/resume/Felipe_Batista_Fernandes_Curriculo.pdf" class="btn btn--secondary" download data-i18n="hero.ctaResume">
-            Baixar currículo (PDF)
-          </a>
-        </div>
-      </div>
     </section>
 
-    <section id="sobre" class="section">
-      <div class="container">
-        <h2 class="section__title" data-i18n="about.title">Sobre</h2>
-        <div class="about__grid">
-          <div class="about__text">
-            <p data-i18n="about.p1">
-              Sou Técnico em Informática pelo IFCE Campus Acaraú. Durante o curso e o estágio no laboratório
-              desenvolvi scripts de automação, suporte técnico e projetos próprios focados em redes e ferramentas de linha de comando.
-            </p>
-            <p data-i18n="about.p2">
-              Tenho interesse especial em redes, Linux, automação, bancos de dados, APIs e segurança da informação.
-              Prefiro aprender na prática e resolver problemas reais.
-            </p>
-          </div>
-          <aside class="about__aside">
-            <div class="info-card">
-              <h3 data-i18n="about.location">Localização</h3>
-              <p>Acaraú — CE, Brasil</p>
-            </div>
-            <div class="info-card">
-              <h3 data-i18n="about.languages">Idiomas</h3>
-              <ul>
-                <li data-i18n="about.lang.pt">Português — Nativo</li>
-                <li data-i18n="about.lang.en">Inglês — Básico</li>
-                <li data-i18n="about.lang.es">Espanhol — Básico</li>
-                <li data-i18n="about.lang.libras">Libras — Básico</li>
-              </ul>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section id="habilidades" class="section section--alt">
-      <div class="container">
-        <h2 class="section__title" data-i18n="skills.title">Habilidades</h2>
-
-        <div class="skills-grid">
-          <div class="skill-group">
-            <h3 data-i18n="skills.langs">Linguagens</h3>
-            <ul class="tags">
-              <li>Python</li>
-              <li>PHP</li>
-              <li>JavaScript</li>
-              <li>Java</li>
-              <li>Kotlin</li>
-              <li>Go</li>
-              <li>HTML/CSS</li>
-            </ul>
-          </div>
-
-          <div class="skill-group">
-            <h3 data-i18n="skills.frameworks">Frameworks</h3>
-            <ul class="tags">
-              <li>Flask</li>
-              <li>Django</li>
-              <li>Laravel</li>
-            </ul>
-          </div>
-
-          <div class="skill-group">
-            <h3 data-i18n="skills.tools">Ferramentas</h3>
-            <ul class="tags">
-              <li>Git / GitHub</li>
-              <li>Linux</li>
-              <li>SSH</li>
-              <li>MySQL</li>
-            </ul>
-          </div>
-
-          <div class="skill-group skill-group--highlight">
-            <h3 data-i18n="skills.networks">Redes & Automação</h3>
-            <ul class="tags">
-              <li>TCP/IP</li>
-              <li>DNS</li>
-              <li>DHCP</li>
-              <li>Scripts</li>
-              <li>Scanner de rede</li>
-              <li>Automação</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJETOS -->
-    <section id="projetos" class="section">
-      <div class="container">
-        <h2 class="section__title" data-i18n="projects.title">Projetos</h2>
-        <p class="section__intro" data-i18n="projects.intro">
-          Ferramentas e experimentos que construí para aprender e resolver problemas reais.
-        </p>
-
-        <!-- 
-          SISTEMA MODULAR DE PROJETOS
-          Os projetos são renderizados a partir do array em js/projects.js
-          Para adicionar um novo: copie o objeto de exemplo e preencha os campos.
-        -->
-        <div id="projects-list" class="projects-list" role="list">
-        </div>
-      </div>
-    </section>
-
-    <section id="formacao" class="section section--alt">
-      <div class="container">
-        <h2 class="section__title" data-i18n="education.title">Formação</h2>
-        <div class="education">
-          <article class="education__item">
-            <h3 data-i18n="education.degree">Técnico em Informática</h3>
-            <p class="education__school">IFCE Campus Acaraú</p>
-            <p class="education__meta" data-i18n="education.meta">Concluído em 2026 · Acaraú, CE, Brasil</p>
-            <ul class="education__topics">
-              <li data-i18n="education.topic1">Redes de computadores</li>
-              <li data-i18n="education.topic2">Administração de redes</li>
-              <li data-i18n="education.topic3">Arquitetura, montagem e manutenção de computadores</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="experiencia" class="section">
-      <div class="container">
-        <h2 class="section__title" data-i18n="experience.title">Experiência</h2>
-        <div class="experience-list">
-          <article class="experience__item">
-            <h3 data-i18n="experience.job1.title">Estagiário de TI — Laboratório IFCE Campus Acaraú</h3>
-            <p class="experience__meta" data-i18n="experience.job1.meta">2024 – início de 2025 · Acaraú, CE</p>
-            <ul>
-              <li data-i18n="experience.job1.b1">Desenvolveu scripts de automação para rotinas do laboratório.</li>
-              <li data-i18n="experience.job1.b2">Apoiou a equipe de TI em tarefas de suporte técnico.</li>
-            </ul>
-          </article>
-          <article class="experience__item">
-            <h3 data-i18n="experience.job2.title">Freelancer — Desenvolvimento de Bots de Automação</h3>
-            <p class="experience__meta" data-i18n="experience.job2.meta">Remoto</p>
-            <ul>
-              <li data-i18n="experience.job2.b1">Desenvolveu bots de automação sob demanda para clientes independentes.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="contato" class="section section--alt">
-      <div class="container">
-        <h2 class="section__title" data-i18n="contact.title">Contato</h2>
-        <p class="section__intro" data-i18n="contact.intro">
-          Aberto a conversas sobre tecnologia, projetos e oportunidades.
-        </p>
-
-        <div class="contact-grid">
-          <div class="contact-item">
-            <span class="contact-label" data-i18n="contact.email">E-mail</span>
-            <a href="mailto:felipeb.fnandes@gmail.com">felipeb.fnandes@gmail.com</a>
-          </div>
-          <div class="contact-item">
-            <span class="contact-label" data-i18n="contact.phone">Telefone / WhatsApp</span>
-            <a href="https://wa.me/5588981713664">+55 (88) 98171-3664</a>
-          </div>
-          <div class="contact-item">
-            <span class="contact-label">GitHub</span>
-            <a href="https://github.com/FellipFB" target="_blank" rel="noopener noreferrer">github.com/FellipFB</a>
-          </div>
-          <div class="contact-item">
-            <span class="contact-label">LinkedIn</span>
-            <a href="https://linkedin.com/in/felipe-fernandes-a744012a3" target="_blank" rel="noopener noreferrer">linkedin.com/in/felipe-fernandes-a744012a3</a>
-          </div>
-          <div class="contact-item">
-            <span class="contact-label" data-i18n="contact.location">Local</span>
-            <span>Acaraú — CE, Brasil</span>
-          </div>
-        </div>
-
-        <div class="contact__resume">
-          <a href="assets/resume/Felipe_Batista_Fernandes_Curriculo.pdf" class="btn btn--primary" download data-i18n="contact.resume">
-            Baixar currículo (PDF)
-          </a>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p>Felipe Batista Fernandes · <span data-i18n="footer.role">Técnico em Informática</span></p>
-      <p class="footer__links">
-        <a href="https://github.com/FellipFB" target="_blank" rel="noopener noreferrer">GitHub</a>
-        ·
-        <a href="mailto:felipeb.fnandes@gmail.com">E-mail</a>
-      </p>
+  <footer class="border-top mt-5">
+    <div class="container limite py-4 small text-secondary d-flex flex-wrap justify-content-between gap-2">
+      <span>© <span id="ano">2026</span> Felipe Batista Fernandes · Acaraú, CE</span>
+      <span>
+        <a href="https://github.com/FellipFB/fellipfb.github.io" target="_blank" rel="noopener">código-fonte <i class='bx bx-link-external'></i></a>
+      </span>
     </div>
   </footer>
 
-  <button id="back-to-top" class="back-to-top" aria-label="Voltar ao topo" hidden>
-    ↑
+  <button id="btn-topo" class="btn btn-secondary btn-topo" type="button" aria-label="Voltar ao topo">
+    <i class='bx bx-arrow-to-top'></i>
   </button>
 
-  <script src="js/projects.js"></script>
-  <script src="js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>
-                                                          
